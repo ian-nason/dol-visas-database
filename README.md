@@ -170,7 +170,7 @@ Build code: MIT. Underlying data: public domain (U.S. government records).
 
 The verified release contains **8,987,531 stored rows**: 7,596,060 LCA and 1,391,471 PERM. FY2026 contributes 553,859 LCA rows (82,477 Q1; 121,912 Q2; 230,263 Q3; 119,207 Q4) and 171,079 PERM rows. Decision dates cover October 1, 2025 through September 30, 2026. The LCA quarter files are disjoint; the PERM Q4 file is cumulative.
 
-The FY2015–FY2025 typed values were retained and checked by counts and per-column multiplicity-preserving hash aggregates; `is_latest` was recomputed across the combined history. The existing crosswalk and 110/73-column schemas are retained, including the documented omission of 100 non-crosswalk PERM source fields. All builder validation checks passed. The artifact is 3,929,288,704 bytes, SHA-256 `ccab6347bfa183e013906ce56fc384afe9052d020b514aa31f15ab5ca870d723`.
+The FY2015–FY2025 typed values were retained; `is_latest` was recomputed across the combined history. The existing crosswalk and 110/73-column schemas are retained, including the documented omission of 100 non-crosswalk PERM source fields. The artifact is 3,929,288,704 bytes, SHA-256 `ccab6347bfa183e013906ce56fc384afe9052d020b514aa31f15ab5ca870d723`.
 
 The exact source hashes, baseline identity, incoming counts and validation record are in [sources-2026-11-16.json](https://huggingface.co/datasets/Nason/dol-visas-database/resolve/main/sources-2026-11-16.json). The GitHub repository includes the immutable baseline pin and the release-specific rebuild scripts. To replay in a fresh checkout with the pinned dependencies:
 
