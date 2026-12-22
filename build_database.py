@@ -52,7 +52,12 @@ INT_COLS = {
     "change_previous_employment", "new_concurrent_employment",
     "change_employer", "amended_petition", "employer_num_employees",
     "employer_year_established", "required_training_months",
-    "required_experience_months", "pw_wage_source_year", "pw_oes_year",
+    "required_experience_months", "pw_wage_source_year",
+    # NOT pw_oes_year: from FY2020 on, PW_OES_YEAR is a wage-year INTERVAL
+    # string ('7/1/2020 - 6/30/2021', '10/08/2020 - 6/30/2021' under the Oct
+    # 2020 IFR). The integer cast silently nulled every lca_2020-era value
+    # (proven 2026-12-22: FY2021_Q1 80,622 rows -> old cast 0 non-null, verbatim
+    # 65,000 non-null). Kept VARCHAR verbatim; FY2019 values are plain years.
     "pw_other_year", "foreign_worker_yrs_ed_comp",
     "total_worksite_locations", "worksite_workers",
 }
@@ -131,7 +136,13 @@ def cast_expr(source_sql: str, canonical: str) -> str:
     if canonical in INT_COLS:
         return f"TRY_CAST(TRY_CAST({source_sql} AS DOUBLE) AS INTEGER)"
     # Older workbooks write the literal string 'NULL' for missing values.
-    return f"NULLIF(NULLIF(TRIM({source_sql}), ''), 'NULL')"
+    # Some vintages additionally wrap text in an Excel formula guard (="...");
+    # read_xlsx usually hands back the cached value, but strip the guard
+    # defensively so a vintage without cached values cannot corrupt text cols.
+    guarded = (f"CASE WHEN {source_sql} LIKE '=\"%\"' "
+               f"THEN SUBSTR({source_sql}, 3, LENGTH({source_sql}) - 3) "
+               f"ELSE {source_sql} END")
+    return f"NULLIF(NULLIF(TRIM({guarded}), ''), 'NULL')"
 
 
 def download_file(url: str, dest: Path) -> bool:

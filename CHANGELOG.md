@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-22 — Loader fix: pw_oes_year (NOT yet rebuilt/published)
+
+- **Fix: `pw_oes_year` was 100% NULL for every lca_2020-era row (FY2020–
+  FY2026).** From FY2020 on, the source `PW_OES_YEAR` column carries the OFLC
+  wage-year INTERVAL as text (`7/1/2020 - 6/30/2021`; also mid-year starts
+  such as `10/08/2020 - 6/30/2021` under the Oct 2020 IFR), which the
+  `INTEGER` cast silently nulled. Proven against the raw workbooks on the
+  builder's own read path (`LCA_Disclosure_Data_FY2021_Q1.xlsx`: 80,622 rows,
+  old cast 0 non-null, verbatim 65,000 non-null). The column is now kept
+  VARCHAR verbatim (FY2019-era values are plain years like `2018` and stay
+  as-is). Text passthrough additionally strips a defensive Excel `="..."`
+  formula guard. Found by the run-20261222-fable atlas lane; **the published
+  database still has the defect until the next rebuild** — FY2026 LCA
+  `pw_wage_source`/`pw_wage_source_year` nulls were verified source-true (no
+  such columns in the modern form), as were PERM FY2025 `worksite_county`
+  and FY2026 PERM `pw_determination_date`/`pw_level` nulls.
+
 ## 2026-09-14 — Data refresh (FY2026 Q3)
 
 - Rebuilt from the OFLC FY2026 Q3 disclosure files (determinations through
