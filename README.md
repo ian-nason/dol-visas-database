@@ -166,6 +166,41 @@ loudly on unmapped columns), then rebuild and republish.
 Build code: MIT. Underlying data: public domain (U.S. government records).
 
 
+### December 23, 2026 — pw_oes_year correction
+
+`lca.pw_oes_year` now carries the source's wage-year interval string verbatim
+(`7/1/2025 - 6/30/2026`-style from FY2020 on; plain years such as `2018` in
+earlier files). The column was NULL for every FY2020–FY2026 row in the
+2026-11-16 release because the loader cast it to INTEGER; it is now VARCHAR.
+Row counts (7,596,060 LCA + 1,391,471 PERM) and every other column are
+unchanged.
+
+The `lca` table was rebuilt in full from the same source files as the
+2026-11-16 release (the four pinned FY2026 LCA quarter files verified against
+`releases/source-lock-2026-11-16.json`). The `perm` table is carried
+bit-identically from the 2026-11-16 release: DOL re-published
+`PERM_Disclosure_Data_FY2026_Q4.xlsx` on 2026-12-21 with different content,
+so the pinned PERM input is no longer distributed; the revised file is new
+source data for the next quarterly refresh. To replay:
+
+```sh
+# Stage data/raw with the FY2015-FY2025 workbooks and the four pinned
+# FY2026 LCA files; download the 2026-11-16 artifact as the baseline.
+python rebuild_20261223.py --baseline published_dol_visas.duckdb
+```
+
+The rebuild verifies the baseline and every FY2026 input hash before use,
+asserts `perm` and all row counts identical to the 2026-11-16 release, and
+fails closed otherwise. The artifact is 3,049,271,296 bytes, SHA-256
+`4d3bc788a33b04685ded984a4b29ecdc243b80df75086005adda1a48ea9c1810`; source
+identities and the validation record are in
+`releases/sources-2026-12-23.json` and `releases/evidence-2026-12-23/`.
+Beyond the pw_oes_year change, a small number of text values that earlier
+releases stored with a literal Excel `="…"` formula guard (1,459 values
+across 14 LCA columns, e.g. `secondary_entity_business_name`) are now
+stored unwrapped, and the technical `_columns` table lists each column once
+(earlier releases repeated each row four times).
+
 ### November 16, 2026 — FY2026 Q4 refresh
 
 The verified release contains **8,987,531 stored rows**: 7,596,060 LCA and 1,391,471 PERM. FY2026 contributes 553,859 LCA rows (82,477 Q1; 121,912 Q2; 230,263 Q3; 119,207 Q4) and 171,079 PERM rows. Decision dates cover October 1, 2025 through September 30, 2026. The LCA quarter files are disjoint; the PERM Q4 file is cumulative.

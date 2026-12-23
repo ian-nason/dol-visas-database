@@ -1,0 +1,138 @@
+LCA_Disclosure_Data_FY2026_Q1.xlsx verified against source lock
+LCA_Disclosure_Data_FY2026_Q2.xlsx verified against source lock
+LCA_Disclosure_Data_FY2026_Q3.xlsx verified against source lock
+LCA_Disclosure_Data_FY2026_Q4.xlsx verified against source lock
+
+[1/4] Rebuilding lca from source workbooks
+  H-1B_Disclosure_Data_FY15_Q4.xlsx: 618,804 rows
+  H-1B_Disclosure_Data_FY16.xlsx: 647,852 rows
+  H-1B_Disclosure_Data_FY17.xlsx: 624,650 rows
+  H-1B_Disclosure_Data_FY2018_EOY.xlsx: 654,360 rows
+    WARNING: H-1B_Disclosure_Data_FY2019.xlsx: 189 source column(s) not in crosswalk era 'lca_2019' and will be DROPPED: ['WORKSITE_WORKERS_2', 'SECONDARY_ENTITY_2', 'SECONDARY_ENTITY_BUSINESS_NAME_2', 'WORKSITE_ADDRESS1_2', 'WORKSITE_ADDRESS2_2', 'WORKSITE_CITY_2', 'WORKSITE_COUNTY_2', 'WORKSITE_STATE_2']...
+  H-1B_Disclosure_Data_FY2019.xlsx: 664,616 rows
+  LCA_Disclosure_Data_FY2020_Q1.xlsx: 112,017 rows
+  LCA_Disclosure_Data_FY2020_Q2.xlsx: 157,173 rows
+  LCA_Disclosure_Data_FY2020_Q3.xlsx: 190,749 rows
+  LCA_Disclosure_Data_FY2020_Q4.xlsx: 117,395 rows
+  LCA_Disclosure_Data_FY2021_Q1.xlsx: 80,622 rows
+  LCA_Disclosure_Data_FY2021_Q2.xlsx: 213,481 rows
+  LCA_Disclosure_Data_FY2021_Q3.xlsx: 405,626 rows
+  LCA_Disclosure_Data_FY2021_Q4.xlsx: 126,576 rows
+  LCA_Disclosure_Data_FY2022_Q1.xlsx: 120,306 rows
+  LCA_Disclosure_Data_FY2022_Q2.xlsx: 151,603 rows
+  LCA_Disclosure_Data_FY2022_Q3.xlsx: 235,530 rows
+  LCA_Disclosure_Data_FY2022_Q4.xlsx: 118,645 rows
+  LCA_Disclosure_Data_FY2023_Q1.xlsx: 98,735 rows
+  LCA_Disclosure_Data_FY2023_Q2.xlsx: 231,544 rows
+  LCA_Disclosure_Data_FY2023_Q3.xlsx: 186,389 rows
+  LCA_Disclosure_Data_FY2023_Q4.xlsx: 127,939 rows
+  LCA_Disclosure_Data_FY2024_Q1.xlsx: 99,692 rows
+  LCA_Disclosure_Data_FY2024_Q2.xlsx: 123,978 rows
+  LCA_Disclosure_Data_FY2024_Q3.xlsx: 216,470 rows
+  LCA_Disclosure_Data_FY2024_Q4.xlsx: 120,897 rows
+  LCA_Disclosure_Data_FY2025_Q1.xlsx: 107,414 rows
+  LCA_Disclosure_Data_FY2025_Q2.xlsx: 132,133 rows
+  LCA_Disclosure_Data_FY2025_Q3.xlsx: 238,425 rows
+  LCA_Disclosure_Data_FY2025_Q4.xlsx: 118,580 rows
+  LCA_Disclosure_Data_FY2026_Q1.xlsx: 82,477 rows
+  LCA_Disclosure_Data_FY2026_Q2.xlsx: 121,912 rows
+  LCA_Disclosure_Data_FY2026_Q3.xlsx: 230,263 rows
+  LCA_Disclosure_Data_FY2026_Q4.xlsx: 119,207 rows
+lca rows: 7596060
+  normalized lca categorical domains
+
+[2/4] Carrying perm verbatim from the published release
+  perm fingerprint identical to published release
+counts identical to published release: {'lca': 7596060, 'perm': 1391471}
+
+[3/4] Metadata and dictionary
+  lca: 110 columns
+  perm: 73 columns
+  Exported /home/inason/datapond-scratch/run-20261222-fable/dol-visas-rebuild/repo/artifacts-2026-12-23/DICTIONARY.md
+
+[4/4] Validation
+
+============================================================
+VALIDATION
+============================================================
+
+  lca rows by fiscal year:
+    FY2015: 618,804
+    FY2016: 647,852
+    FY2017: 624,650
+    FY2018: 654,360
+    FY2019: 664,616
+    FY2020: 577,334
+    FY2021: 826,305
+    FY2022: 626,084
+    FY2023: 644,607
+    FY2024: 561,037
+    FY2025: 596,552
+    FY2026: 553,859
+
+  perm rows by fiscal year:
+    FY2015: 89,299
+    FY2016: 126,143
+    FY2017: 97,603
+    FY2018: 119,776
+    FY2019: 102,655
+    FY2020: 94,019
+    FY2021: 108,264
+    FY2022: 104,600
+    FY2023: 116,427
+    FY2024: 114,550
+    FY2025: 147,056
+    FY2026: 171,079
+
+  LCA case status distribution (all years):
+    CERTIFIED: 6,888,886
+    CERTIFIED-WITHDRAWN: 457,533
+    WITHDRAWN: 180,628
+    DENIED: 69,013
+
+  Top LCA employers by certified applications, FY2025:
+    Amazon.com Services LLC: 13,360
+    COGNIZANT TECHNOLOGY SOLUTIONS US CORP: 11,092
+    Ernst & Young U.S. LLP: 10,027
+    Microsoft Corporation: 9,361
+    Google LLC: 8,849
+    Apple Inc.: 7,034
+    Meta Platforms, Inc: 6,605
+    INFOSYS LIMITED: 5,758
+    TATA CONSULTANCY SERVICES LIMITED: 4,302
+    Deloitte Consulting LLP: 4,259
+
+  LCA median annual wage_rate_of_pay_from by top SOC, FY2025:
+    Software Developers: $137,259 (n=172,419)
+    Computer Systems Engineers/Architects: $103,210 (n=25,131)
+    Information Technology Project Managers: $132,579 (n=19,785)
+    Data Scientists: $130,000 (n=18,577)
+    Software Quality Assurance Analysts and Testers: $104,310 (n=18,538)
+
+  PERM case status distribution:
+    CERTIFIED: 718,678
+    CERTIFIED-EXPIRED: 549,662
+    DENIED: 62,314
+    WITHDRAWN: 60,817
+
+  Duplicate case_numbers flagged (is_latest=false rows):
+    lca: 621,893
+    perm: 3,054
+
+  Total rows: 8,987,531
+
+  Audit checks:
+    [PASS] no NEW unmapped source columns (vs known_unmapped.json)
+    [PASS] lca.decision_date is populated (> 90% non-null) and recent  (100.0% non-null, max 2026-09-30)
+    [PASS] lca.received_date is populated (> 90% non-null) and recent  (100.0% non-null, max 2026-09-30)
+    [PASS] perm.decision_date is populated (> 90% non-null) and recent  (100.0% non-null, max 2026-09-30)
+    [PASS] perm.received_date is populated (> 90% non-null) and recent  (100.0% non-null, max 2026-09-30)
+    [PASS] lca has every fiscal year 2015-2026  (complete)
+    [PASS] lca: one is_latest row per case_number  (6,974,167 latest vs 6,974,167 cases)
+    [PASS] perm has every fiscal year 2015-2026  (complete)
+    [PASS] perm: one is_latest row per case_number  (1,388,417 latest vs 1,388,417 cases)
+
+  Audit checks: 0 failure(s)
+{"bytes": 3049271296, "sha256": "4d3bc788a33b04685ded984a4b29ecdc243b80df75086005adda1a48ea9c1810"}
+
+REBUILD DONE in 6.6 min

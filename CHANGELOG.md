@@ -1,21 +1,25 @@
 # Changelog
 
-## 2026-12-22 — Loader fix: pw_oes_year (NOT yet rebuilt/published)
+## 2026-12-23 — pw_oes_year correction
 
-- **Fix: `pw_oes_year` was 100% NULL for every lca_2020-era row (FY2020–
-  FY2026).** From FY2020 on, the source `PW_OES_YEAR` column carries the OFLC
-  wage-year INTERVAL as text (`7/1/2020 - 6/30/2021`; also mid-year starts
-  such as `10/08/2020 - 6/30/2021` under the Oct 2020 IFR), which the
-  `INTEGER` cast silently nulled. Proven against the raw workbooks on the
-  builder's own read path (`LCA_Disclosure_Data_FY2021_Q1.xlsx`: 80,622 rows,
-  old cast 0 non-null, verbatim 65,000 non-null). The column is now kept
-  VARCHAR verbatim (FY2019-era values are plain years like `2018` and stay
-  as-is). Text passthrough additionally strips a defensive Excel `="..."`
-  formula guard. Found by the run-20261222-fable atlas lane; **the published
-  database still has the defect until the next rebuild** — FY2026 LCA
-  `pw_wage_source`/`pw_wage_source_year` nulls were verified source-true (no
-  such columns in the modern form), as were PERM FY2025 `worksite_county`
-  and FY2026 PERM `pw_determination_date`/`pw_level` nulls.
+- **Fix: `lca.pw_oes_year` is now carried verbatim as the source's wage-year
+  interval string.** From FY2020 on, the source `PW_OES_YEAR` column holds the
+  OFLC wage-year interval as text (`7/1/2020 - 6/30/2021`; also mid-year
+  starts such as `10/08/2020 - 6/30/2021`), which the previous `INTEGER` cast
+  silently nulled — the column was NULL for every FY2020–FY2026 row. It is
+  now `VARCHAR`, kept exactly as disclosed; FY2019-era values are plain years
+  like `2018` and are unchanged. No other column and no row count changed
+  from the 2026-11-16 release.
+- `perm` is carried unchanged from the 2026-11-16 release. The fix touches no
+  PERM column, and DOL re-published `PERM_Disclosure_Data_FY2026_Q4.xlsx` on
+  2026-12-21 with different content; the revised file is new source data for
+  the next quarterly refresh, not for this correction.
+- 1,459 text values across 14 LCA columns (e.g.
+  `secondary_entity_business_name`, `job_title`, `trade_name_dba`) that were
+  previously stored with a literal Excel `="…"` formula guard are now stored
+  unwrapped; one FY2019 `pw_oes_year` value (`N/A`) that the INTEGER cast
+  dropped is kept verbatim. The technical `_columns` table now lists each
+  column once (it previously repeated every row four times).
 
 ## 2026-09-14 — Data refresh (FY2026 Q3)
 

@@ -1,0 +1,245 @@
+{
+  "columns": {
+    "agent_attorney_address1": {
+      "old_guard_wrapped_values": 4,
+      "old_with_fix_applied": [
+        "3649212",
+        "86053629708542641739365082"
+      ],
+      "new": [
+        "3649212",
+        "86053629708542641739365082"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"820 \"A' Street\"",
+        "=\"1915 I(\"EYE\") STREET, NW\""
+      ]
+    },
+    "agent_attorney_address2": {
+      "old_guard_wrapped_values": 3,
+      "old_with_fix_applied": [
+        "2856900",
+        "92235578373228575855406136"
+      ],
+      "new": [
+        "2856900",
+        "92235578373228575855406136"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Suite 26 \"I\"\"",
+        "=\"Suite I \"eye\"\""
+      ]
+    },
+    "agent_attorney_first_name": {
+      "old_guard_wrapped_values": 83,
+      "old_with_fix_applied": [
+        "3205170",
+        "89292149087578933072344942"
+      ],
+      "new": [
+        "3205170",
+        "89292149087578933072344942"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Inderpal \"Paul\"\"",
+        "=\"Ghassan \"Gus\"\"",
+        "=\"Jonina \"Nina\"\""
+      ]
+    },
+    "agent_attorney_middle_name": {
+      "old_guard_wrapped_values": 2,
+      "old_with_fix_applied": [
+        "1796682",
+        "95387921741620460091695539"
+      ],
+      "new": [
+        "1796682",
+        "95387921741620460091695539"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"\"Paul\"\""
+      ]
+    },
+    "employer_address2": {
+      "old_guard_wrapped_values": 11,
+      "old_with_fix_applied": [
+        "2923001",
+        "89228789176182667138483925"
+      ],
+      "new": [
+        "2923001",
+        "89228789176182667138483925"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\" (AKA \"1601 WIllow Road\")\"",
+        "=\"Suite \"A\"\"",
+        "=\"AKA \"1601 Willow Road\"\""
+      ]
+    },
+    "employer_poc_address2": {
+      "old_guard_wrapped_values": 8,
+      "old_with_fix_applied": [
+        "1923286",
+        "95625926403853367081639158"
+      ],
+      "new": [
+        "1923286",
+        "95625926403853367081639158"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Building \"I\"\"",
+        "=\"Suite \"A\"\"",
+        "=\"AKA \"1601 Willow Road\"\""
+      ]
+    },
+    "employer_poc_address_2": {
+      "old_guard_wrapped_values": 3,
+      "old_with_fix_applied": [
+        "250803",
+        "103589483529055738494657886"
+      ],
+      "new": [
+        "250803",
+        "103589483529055738494657886"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Suite \"A\"\""
+      ]
+    },
+    "job_title": {
+      "old_guard_wrapped_values": 70,
+      "old_with_fix_applied": [
+        "7596029",
+        "69320055425169746452730426"
+      ],
+      "new": [
+        "7596029",
+        "69320055425169746452730426"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"SOFTWARE DEVELOPMENT ENGINEER IN TEST(\"SDET\")\"",
+        "=\"Vice President, Bank Advisory Compliance (\"BAC\")\"",
+        "=\"\"Solution Architect/ Software Engineer\"\""
+      ]
+    },
+    "lawfirm_name_business_name": {
+      "old_guard_wrapped_values": 1,
+      "old_with_fix_applied": [
+        "3652480",
+        "82619427546513738296546010"
+      ],
+      "new": [
+        "3652480",
+        "82619427546513738296546010"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"\" 647a376e0941f4001cd4c203\"\""
+      ]
+    },
+    "preparer_business_name": {
+      "old_guard_wrapped_values": 5,
+      "old_with_fix_applied": [
+        "2247723",
+        "91233832788480895956873600"
+      ],
+      "new": [
+        "2247723",
+        "91233832788480895956873600"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Wolfsdorf Rosenthal LLP (\"WR Immigration\")\""
+      ]
+    },
+    "preparer_first_name": {
+      "old_guard_wrapped_values": 50,
+      "old_with_fix_applied": [
+        "2247360",
+        "94102334327863904725296306"
+      ],
+      "new": [
+        "2247360",
+        "94102334327863904725296306"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"Jonina \"Nina\"\"",
+        "=\"Inderpal \"Paul\"\""
+      ]
+    },
+    "preparer_last_name": {
+      "old_guard_wrapped_values": 2,
+      "old_with_fix_applied": [
+        "2247357",
+        "94325465303317956778352763"
+      ],
+      "new": [
+        "2247357",
+        "94325465303317956778352763"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"BAHNAN C#\"7255686\t\"\""
+      ]
+    },
+    "secondary_entity_business_name": {
+      "old_guard_wrapped_values": 1133,
+      "old_with_fix_applied": [
+        "1287186",
+        "98672987664027852672211226"
+      ],
+      "new": [
+        "1287186",
+        "98672987664027852672211226"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"\"CVS\"\"",
+        "=\"PNC Bank, National Association (\"PNC Bank\")\"",
+        "=\"Teachers Insurance & Annuity Association of America (\"TIAA\")\""
+      ]
+    },
+    "trade_name_dba": {
+      "old_guard_wrapped_values": 84,
+      "old_with_fix_applied": [
+        "1108058",
+        "96319380312225227250538915"
+      ],
+      "new": [
+        "1108058",
+        "96319380312225227250538915"
+      ],
+      "attributable": true,
+      "old_samples": [
+        "=\"D/B/A \"Doola\"\"",
+        "=\"\"EPS\"\"",
+        "=\"\"PCAR\" \""
+      ]
+    }
+  },
+  "pw_oes_year_pre2020": {
+    "new_only_values": {
+      "N/A": 1
+    },
+    "old_only_values": {},
+    "rows_old_cast_would_null": [
+      [
+        "2019",
+        "H-1B_Disclosure_Data_FY2019.xlsx",
+        "N/A",
+        "1"
+      ]
+    ],
+    "attributable": true
+  },
+  "overall_attributable": true
+}

@@ -1,0 +1,6 @@
+{
+ "git_commit": "937e858b1880ac97aa70159db86d3eba361b6cbc",
+ "command": "uv run python rebuild_20261223.py --baseline ../published_dol_visas.duckdb",
+ "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+ "built_at": "2026-12-23T14:56:40Z"
+}
