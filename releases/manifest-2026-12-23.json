@@ -1,0 +1,341 @@
+{
+  "attach_file": "dol_visas.duckdb",
+  "build": {
+    "built_at": "2026-12-23T14:56:40Z",
+    "command": "uv run python rebuild_20261223.py --baseline ../published_dol_visas.duckdb",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "937e858b1880ac97aa70159db86d3eba361b6cbc"
+  },
+  "coverage": {
+    "data_date_range": "FY2015-FY2026"
+  },
+  "dataset_id": "dol-visas",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 3049271296,
+      "name": "dol_visas.duckdb",
+      "role": "database",
+      "sha256": "4d3bc788a33b04685ded984a4b29ecdc243b80df75086005adda1a48ea9c1810"
+    },
+    {
+      "bytes": 10963,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "51cfa308e4ed142c5ee556bef2d532f86b6c7cf4ee786c65d1ddd55df21d12db"
+    }
+  ],
+  "hf_repo": "Nason/dol-visas-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db artifacts-2026-12-23/dol_visas.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary artifacts-2026-12-23/DICTIONARY.md --dataset-id dol-visas --source-manifest releases/sources-2026-12-23.json --build-receipt releases/evidence-2026-12-23/build_receipt.json --data-date-range FY2015-FY2026 --manifest-out releases/manifest-2026-12-23.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "b3b635e3fb973752e8d24eccf21c83914d197535",
+    "published_at": "2026-12-23T15:25:37Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 2,
+      "duckdb": "1.5.5",
+      "first_table": "lca",
+      "first_table_rows": 7596060
+    },
+    "r": {
+      "base_tables": 2,
+      "duckdb": "1.5.5",
+      "first_table": "lca",
+      "first_table_rows": 7596060,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+    "license_name": "public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "lca": 7596060,
+      "perm": 1391471
+    },
+    "tables": 2,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 8987531,
+    "views": []
+  },
+  "sources": {
+    "artifact": {
+      "bytes": 3049271296,
+      "sha256": "4d3bc788a33b04685ded984a4b29ecdc243b80df75086005adda1a48ea9c1810"
+    },
+    "baseline": {
+      "bytes": 3929288704,
+      "repo": "Nason/dol-visas-database",
+      "revision": "0937b08096207829fc23ade27341952c161e52a4",
+      "sha256": "ccab6347bfa183e013906ce56fc384afe9052d020b514aa31f15ab5ca870d723"
+    },
+    "builder_commit": "937e858b1880ac97aa70159db86d3eba361b6cbc",
+    "fy2026_lca_sources": [
+      {
+        "bytes": 60623403,
+        "file": "LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "sha256": "f0ddd57b2ccd668dba774b73060c26ea5a2dffbd21d6073b42df1bc291660727",
+        "url": "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q1.xlsx"
+      },
+      {
+        "bytes": 81161043,
+        "file": "LCA_Disclosure_Data_FY2026_Q2.xlsx",
+        "sha256": "f83934abf4c9d7d58380def574dbbc153769dbfd5340c60870dcca8583843eb5",
+        "url": "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q2.xlsx"
+      },
+      {
+        "bytes": 122427255,
+        "file": "LCA_Disclosure_Data_FY2026_Q3.xlsx",
+        "sha256": "9bb7750ad32762b132f939e935052ba162c0979a578e97e42d1366c5e1308da3",
+        "url": "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q3.xlsx"
+      },
+      {
+        "bytes": 80152538,
+        "file": "LCA_Disclosure_Data_FY2026_Q4.xlsx",
+        "sha256": "525a090def156e650a33797dde22bcb2307f51bf6b1b46a52ef84cb01af67c03",
+        "url": "https://www.dol.gov/media/LCA_Disclosure_Data_FY2026_Q4.xlsx"
+      }
+    ],
+    "historical_sources": [
+      {
+        "bytes": 150875842,
+        "file": "H-1B_Disclosure_Data_FY15_Q4.xlsx",
+        "sha256": "72b06426f1c22b6bd2108b4ff96431bd51b6e6bf17d826ae676cf07bf967ff90"
+      },
+      {
+        "bytes": 144169222,
+        "file": "H-1B_Disclosure_Data_FY16.xlsx",
+        "sha256": "98ba07a1fc3f0a9c837d589b20a9dd86b594076eb83f0ca28b59b5ed847cb63a"
+      },
+      {
+        "bytes": 171765635,
+        "file": "H-1B_Disclosure_Data_FY17.xlsx",
+        "sha256": "2d3a3afc990a877ee67303e5e0895e285b5857f9d79150ab9f6e9ce07b0a141d"
+      },
+      {
+        "bytes": 177555506,
+        "file": "H-1B_Disclosure_Data_FY2018_EOY.xlsx",
+        "sha256": "3fa3fd4cd8ccffded104969da6df144477429cc27cd95ee3fb2016a9a3eb4e8c"
+      },
+      {
+        "bytes": 283205898,
+        "file": "H-1B_Disclosure_Data_FY2019.xlsx",
+        "sha256": "ec103bde261e24c7bc550965a2d07572988e2772936d6ce1e2013e35e9d9ab89"
+      },
+      {
+        "bytes": 77684295,
+        "file": "LCA_Disclosure_Data_FY2020_Q1.xlsx",
+        "sha256": "81eadae9c98270ff7ad805f5c18e8bf1f701c89f724d692814f6d9857ac97669"
+      },
+      {
+        "bytes": 76770119,
+        "file": "LCA_Disclosure_Data_FY2020_Q2.xlsx",
+        "sha256": "b6f48f0a34f79cc88d4eab399d88089c8fc96f860bfd5f86efc4f8e4d61877f1"
+      },
+      {
+        "bytes": 93269505,
+        "file": "LCA_Disclosure_Data_FY2020_Q3.xlsx",
+        "sha256": "7cbe8a317254bbff2a3e50b2895cd0fdf84c0fb082289b9355999ef95ea74030"
+      },
+      {
+        "bytes": 56042772,
+        "file": "LCA_Disclosure_Data_FY2020_Q4.xlsx",
+        "sha256": "a2226a54a083884d640ce203d78e5abd78ecbbdac69002e762816b3324eb4112"
+      },
+      {
+        "bytes": 59677180,
+        "file": "LCA_Disclosure_Data_FY2021_Q1.xlsx",
+        "sha256": "2c78f5c51a66e92aa32be81e5e8d2b55680cc9e7324ac384f8198ff7398f54ca"
+      },
+      {
+        "bytes": 164947430,
+        "file": "LCA_Disclosure_Data_FY2021_Q2.xlsx",
+        "sha256": "b8d00413afb250e2a9a500ce438c68f4636d50bbf39016174a1dadc9050f5b5a"
+      },
+      {
+        "bytes": 289711469,
+        "file": "LCA_Disclosure_Data_FY2021_Q3.xlsx",
+        "sha256": "8831a35fd26e02f24442fd256d5ad5b73d136549c151e1fa19ddf3b4f0944c4c"
+      },
+      {
+        "bytes": 96581991,
+        "file": "LCA_Disclosure_Data_FY2021_Q4.xlsx",
+        "sha256": "02bc4e046a251ce61b6f0790d2f4ff1dc07758ec3a39bee0c6b5d58003840051"
+      },
+      {
+        "bytes": 56201621,
+        "file": "LCA_Disclosure_Data_FY2022_Q1.xlsx",
+        "sha256": "4bf41232b0fff6805675d11d5504b5cbbc99ce10ae5d5efaa6f603041b670dc5"
+      },
+      {
+        "bytes": 71117904,
+        "file": "LCA_Disclosure_Data_FY2022_Q2.xlsx",
+        "sha256": "fe1b5fa2e7559388df25dc3d1c3d97d8cd80753cd9e4ac9c23791fa15caf9256"
+      },
+      {
+        "bytes": 109474099,
+        "file": "LCA_Disclosure_Data_FY2022_Q3.xlsx",
+        "sha256": "d1b82f549d772d71254933490a573e4bbd6d767245f290b4d4decd1ab6a0a120"
+      },
+      {
+        "bytes": 56112204,
+        "file": "LCA_Disclosure_Data_FY2022_Q4.xlsx",
+        "sha256": "4b6ee1656fc7f59fb6f4314f3e7a31439c971d06994554b16307bbd96a35618e"
+      },
+      {
+        "bytes": 78345296,
+        "file": "LCA_Disclosure_Data_FY2023_Q1.xlsx",
+        "sha256": "ddd9ef471d50c98c17c9582ecd9206c0145d6b71dcfb94d0c2f01bebf114a5d5"
+      },
+      {
+        "bytes": 147116799,
+        "file": "LCA_Disclosure_Data_FY2023_Q2.xlsx",
+        "sha256": "e97120dbd5f721bf3f200689d652830b8aa11fb37c36ab64423bde5678d3b9c5"
+      },
+      {
+        "bytes": 116714625,
+        "file": "LCA_Disclosure_Data_FY2023_Q3.xlsx",
+        "sha256": "ab4c36b9808c5f594dd5df56f16b59a1da62a2926436c5190d2d62902bb832eb"
+      },
+      {
+        "bytes": 86344292,
+        "file": "LCA_Disclosure_Data_FY2023_Q4.xlsx",
+        "sha256": "a070600b44add357335c159109bd1747e6a683b95acb985e464f0fefbbb5561c"
+      },
+      {
+        "bytes": 53396442,
+        "file": "LCA_Disclosure_Data_FY2024_Q1.xlsx",
+        "sha256": "7071a06025f54bf639c0fa6a899e2560e5789e9d6ba0ace63372e8c902f32303"
+      },
+      {
+        "bytes": 65882141,
+        "file": "LCA_Disclosure_Data_FY2024_Q2.xlsx",
+        "sha256": "30546d3b5367534e82912691aaea0b0d0cde34f081a517857f6fd3518040ea24"
+      },
+      {
+        "bytes": 133259010,
+        "file": "LCA_Disclosure_Data_FY2024_Q3.xlsx",
+        "sha256": "bb61afdac6e1f68dba752d3ec39f6cc587de40fcf6326a18b1b8f13083067334"
+      },
+      {
+        "bytes": 83056843,
+        "file": "LCA_Disclosure_Data_FY2024_Q4.xlsx",
+        "sha256": "23bc116e679e7ff10b9ac947dc4faf7942ae59ef1c3ffb5a10be61c4ae31ba30"
+      },
+      {
+        "bytes": 87690398,
+        "file": "LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "sha256": "17c08eccf8b2d543f502553f502b8165d85e3e93d86de6f7dbaed3e87c86911d"
+      },
+      {
+        "bytes": 106951050,
+        "file": "LCA_Disclosure_Data_FY2025_Q2.xlsx",
+        "sha256": "bc5aaf90fa89ee2666757fe8b065ae95a8b40dde785df04adba226b4fb388d30"
+      },
+      {
+        "bytes": 143867250,
+        "file": "LCA_Disclosure_Data_FY2025_Q3.xlsx",
+        "sha256": "fcabedf38c8cc3036334b7d38981878d29afb3d8ad7455ec12f127ed091a0d5e"
+      },
+      {
+        "bytes": 79134156,
+        "file": "LCA_Disclosure_Data_FY2025_Q4.xlsx",
+        "sha256": "81ebf97d471014b91ae685cb7eb505369d7c80af2de67944ddd7531814976370"
+      },
+      {
+        "bytes": 56147765,
+        "file": "PERM_Disclosure_Data_FY15_Q4.xlsx",
+        "sha256": "7af0cb7eb98c84057b41ba7f4dfb01975c117b1368f2cd67015d56dd26171d41"
+      },
+      {
+        "bytes": 74373282,
+        "file": "PERM_Disclosure_Data_FY16.xlsx",
+        "sha256": "77ab4aa7991c41271c5cf90556f571839189174aacf629a456e187201a60adb0"
+      },
+      {
+        "bytes": 57849891,
+        "file": "PERM_Disclosure_Data_FY17.xlsx",
+        "sha256": "bbf3deb8e65ae236eb75faeb14c4496971e647d0ebfe5a584de41e16d74ad9ec"
+      },
+      {
+        "bytes": 64884970,
+        "file": "PERM_Disclosure_Data_FY2018_EOY.xlsx",
+        "sha256": "18caa927775af661194ac4b284d1b12acee746be026fd531550ea6d16d4de06a"
+      },
+      {
+        "bytes": 83262871,
+        "file": "PERM_Disclosure_Data_FY2020.xlsx",
+        "sha256": "29008ab4bf2d92e965ae8b7e64e392d514bb849b5ffcae1777efa7575864b35d"
+      },
+      {
+        "bytes": 93131793,
+        "file": "PERM_Disclosure_Data_FY2021.xlsx",
+        "sha256": "b19f89eb83f0de185343082450ad7e57a16a8742aa0ff6d38c1ff968c4dbb25c"
+      },
+      {
+        "bytes": 88551371,
+        "file": "PERM_Disclosure_Data_FY2022_Q4.xlsx",
+        "sha256": "02577deab3f699009c8bf042f590a1ee36572957ae526f8fa659cab1bf98bd48"
+      },
+      {
+        "bytes": 95286738,
+        "file": "PERM_Disclosure_Data_FY2023_Q4.xlsx",
+        "sha256": "28e990ed88a49c6de3f893edaed3e1806ec8da3a8f0bbd06e102974c34119059"
+      },
+      {
+        "bytes": 76167854,
+        "file": "PERM_Disclosure_Data_FY2024_Q4.xlsx",
+        "sha256": "57fd1d69396113d04f1a02bb05baa3c0c1f2a393e3ad6bb9b69fa2b55291bee2"
+      },
+      {
+        "bytes": 87007731,
+        "file": "PERM_Disclosure_Data_FY2025_Q4.xlsx",
+        "sha256": "33554317b020289edb4e34d40ede6f9cf3c3ecbdb7334b7398eb9b7dbb44edbe"
+      },
+      {
+        "bytes": 13734583,
+        "file": "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx",
+        "sha256": "c117f4620d5107ca2cd7b281095cb361cf67285d3f5975ae8ec9f17d2b5e0c76"
+      },
+      {
+        "bytes": 59773498,
+        "file": "PERM_FY2019.xlsx",
+        "sha256": "70bde61fb95e7c78e20e0231cc0ebca309e53ca01d15c39a7012ca856579279b"
+      }
+    ],
+    "lca": "rebuilt in full from the 2026-11-16 release inputs",
+    "perm": "carried bit-verbatim from the published 2026-11-16 release (pinned PERM_Disclosure_Data_FY2026_Q4.xlsx no longer served; live file re-published 2026-12-21, content-length 106517035 vs pinned 104061394)",
+    "release": "2026-12-23 pw_oes_year repair rebuild",
+    "scope": "only lca.pw_oes_year changes (INTEGER, all-NULL for FY2020+ -> VARCHAR verbatim); every other column, both tables, fingerprint-identical to the published release",
+    "tables": {
+      "lca": 7596060,
+      "perm": 1391471
+    },
+    "validation": "builder audit checks passed; full old-vs-new gate comparison recorded separately (compare_report.json)"
+  },
+  "verified": {
+    "data_revision": "40fdf069f5cf5e7a8fd2a071c94256b440641718",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "dol_visas.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/README.md",
+      "dol_visas.duckdb": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/dol_visas.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/release-manifest.json"
+    },
+    "verified_at": "2026-12-23T15:33:09Z"
+  }
+}
