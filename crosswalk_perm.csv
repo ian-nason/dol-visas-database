@@ -429,3 +429,6 @@ perm_2024,DECL_PREP_MIDDLE_NAME,,drop,trimmed: outside curated analytical set
 perm_2024,DECL_PREP_LAWFIRM_FEIN,,drop,trimmed: outside curated analytical set
 perm_2024,DECL_PREP_FIRM_BUSINESS_NAME,,drop,trimmed: outside curated analytical set
 perm_2024,DECL_PREP_EMAIL,,drop,trimmed: outside curated analytical set
+perm_2024,COUNTRY_OF_CITIZENSHIP,country_of_citizenship,passthrough,restored by DOL in the re-published FY2026 Q4 file (2026-12-21); absent from the perm_2024 era before that
+perm_2024,FOREIGN_WORKER_BIRTH_COUNTRY,foreign_worker_birth_country,core,restored by DOL in the re-published FY2026 Q4 file (2026-12-21); absent from the perm_2024 era before that
+perm_2024,CLASS_OF_ADMISSION,class_of_admission,passthrough,restored by DOL in the re-published FY2026 Q4 file (2026-12-21); absent from the perm_2024 era before that
