@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-25 — perm_2024 era re-publication: three columns restored
+
+- DOL re-published all three perm_2024-era disclosure files on 2026-12-21
+  (PERM FY2026 Q4 14:13:46 GMT, FY2025 Q4 14:21:23 GMT, New Form FY2024 Q4
+  14:19:12 GMT), adding three columns that the files had previously lacked:
+  `COUNTRY_OF_CITIZENSHIP`, `FOREIGN_WORKER_BIRTH_COUNTRY`,
+  `CLASS_OF_ADMISSION`. These map to canonical columns already populated in
+  the perm_2015/perm_2020 eras, so the era's rows (FY2024 new-form, FY2025,
+  FY2026) change from all-NULL to populated: `country_of_citizenship` now
+  0.0% NULL (was 24.5%), `foreign_worker_birth_country` 0.1% (was 24.6%),
+  `class_of_admission` 6.2% (was 30.6%). Three crosswalk rows added.
+- Everything else is proven identical to the 2026-12-23 release: per-partition
+  row counts equal, every lca column and every other perm column fingerprint-
+  identical (gates G1-G7 in `rebuild_20261224.py`); the same 171,079 FY2026
+  case numbers with zero value changes in all 138 previously mapped columns.
+  `pw_level` / `pw_determination_date` remain structurally absent from the
+  perm_2024 era source files.
+- First complete per-file source lock recorded
+  (`releases/source-lock-2026-12-25.json`): the five FY2026 inputs asserted
+  bit-identical to the 2026-11-16 lock (PERM Q4 against its new lock,
+  sha256 4166a9cd…), all other inputs hashed and recorded.
+
+
 ## 2026-12-23 — pw_oes_year correction
 
 - **Fix: `lca.pw_oes_year` is now carried verbatim as the source's wage-year

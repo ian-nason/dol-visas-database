@@ -1,0 +1,338 @@
+{
+ "locked_utc": "2026-12-25",
+ "note": "FY2026 files asserted bit-identical to releases/source-lock-2026-11-16.json (except PERM_Disclosure_Data_FY2026_Q4.xlsx, re-published by DOL 2026-12-21, new lock below). Pre-FY2026 files had no recorded pins; their content is verified by the rebuild gates against release c2c05813 and their hashes are recorded here as the first complete per-file lock.",
+ "new_perm_lock": {
+  "file": "PERM_Disclosure_Data_FY2026_Q4.xlsx",
+  "url": "https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q4.xlsx",
+  "bytes": 106517035,
+  "sha256": "4166a9cd72df7a1a2a2bd6ddf1acc45e07162ba5f1a502fe58272b2cf1db44ff",
+  "last_modified": "Mon, 21 Dec 2026 14:13:46 GMT",
+  "retrieved_utc": "2026-12-23T23:18:26Z"
+ },
+ "pin_asserted": [
+  {
+   "file": "LCA_Disclosure_Data_FY2026_Q1.xlsx",
+   "program": "lca",
+   "bytes": 60623403,
+   "sha256": "f0ddd57b2ccd668dba774b73060c26ea5a2dffbd21d6073b42df1bc291660727",
+   "pinned": true
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2026_Q2.xlsx",
+   "program": "lca",
+   "bytes": 81161043,
+   "sha256": "f83934abf4c9d7d58380def574dbbc153769dbfd5340c60870dcca8583843eb5",
+   "pinned": true
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2026_Q3.xlsx",
+   "program": "lca",
+   "bytes": 122427255,
+   "sha256": "9bb7750ad32762b132f939e935052ba162c0979a578e97e42d1366c5e1308da3",
+   "pinned": true
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2026_Q4.xlsx",
+   "program": "lca",
+   "bytes": 80152538,
+   "sha256": "525a090def156e650a33797dde22bcb2307f51bf6b1b46a52ef84cb01af67c03",
+   "pinned": true
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2026_Q4.xlsx",
+   "program": "perm",
+   "bytes": 106517035,
+   "sha256": "4166a9cd72df7a1a2a2bd6ddf1acc45e07162ba5f1a502fe58272b2cf1db44ff",
+   "pinned": true
+  }
+ ],
+ "recorded": [
+  {
+   "file": "H-1B_Disclosure_Data_FY15_Q4.xlsx",
+   "program": "lca",
+   "bytes": 150875842,
+   "sha256": "72b06426f1c22b6bd2108b4ff96431bd51b6e6bf17d826ae676cf07bf967ff90",
+   "pinned": false
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY16.xlsx",
+   "program": "lca",
+   "bytes": 144169222,
+   "sha256": "98ba07a1fc3f0a9c837d589b20a9dd86b594076eb83f0ca28b59b5ed847cb63a",
+   "pinned": false
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY17.xlsx",
+   "program": "lca",
+   "bytes": 171765635,
+   "sha256": "2d3a3afc990a877ee67303e5e0895e285b5857f9d79150ab9f6e9ce07b0a141d",
+   "pinned": false
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY2018_EOY.xlsx",
+   "program": "lca",
+   "bytes": 177555506,
+   "sha256": "3fa3fd4cd8ccffded104969da6df144477429cc27cd95ee3fb2016a9a3eb4e8c",
+   "pinned": false
+  },
+  {
+   "file": "H-1B_Disclosure_Data_FY2019.xlsx",
+   "program": "lca",
+   "bytes": 283205898,
+   "sha256": "ec103bde261e24c7bc550965a2d07572988e2772936d6ce1e2013e35e9d9ab89",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2020_Q1.xlsx",
+   "program": "lca",
+   "bytes": 77684295,
+   "sha256": "81eadae9c98270ff7ad805f5c18e8bf1f701c89f724d692814f6d9857ac97669",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2020_Q2.xlsx",
+   "program": "lca",
+   "bytes": 76770119,
+   "sha256": "b6f48f0a34f79cc88d4eab399d88089c8fc96f860bfd5f86efc4f8e4d61877f1",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2020_Q3.xlsx",
+   "program": "lca",
+   "bytes": 93269505,
+   "sha256": "7cbe8a317254bbff2a3e50b2895cd0fdf84c0fb082289b9355999ef95ea74030",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2020_Q4.xlsx",
+   "program": "lca",
+   "bytes": 56042772,
+   "sha256": "a2226a54a083884d640ce203d78e5abd78ecbbdac69002e762816b3324eb4112",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q1.xlsx",
+   "program": "lca",
+   "bytes": 59677180,
+   "sha256": "2c78f5c51a66e92aa32be81e5e8d2b55680cc9e7324ac384f8198ff7398f54ca",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q2.xlsx",
+   "program": "lca",
+   "bytes": 164947430,
+   "sha256": "b8d00413afb250e2a9a500ce438c68f4636d50bbf39016174a1dadc9050f5b5a",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q3.xlsx",
+   "program": "lca",
+   "bytes": 289711469,
+   "sha256": "8831a35fd26e02f24442fd256d5ad5b73d136549c151e1fa19ddf3b4f0944c4c",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2021_Q4.xlsx",
+   "program": "lca",
+   "bytes": 96581991,
+   "sha256": "02bc4e046a251ce61b6f0790d2f4ff1dc07758ec3a39bee0c6b5d58003840051",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2022_Q1.xlsx",
+   "program": "lca",
+   "bytes": 56201621,
+   "sha256": "4bf41232b0fff6805675d11d5504b5cbbc99ce10ae5d5efaa6f603041b670dc5",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2022_Q2.xlsx",
+   "program": "lca",
+   "bytes": 71117904,
+   "sha256": "fe1b5fa2e7559388df25dc3d1c3d97d8cd80753cd9e4ac9c23791fa15caf9256",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2022_Q3.xlsx",
+   "program": "lca",
+   "bytes": 109474099,
+   "sha256": "d1b82f549d772d71254933490a573e4bbd6d767245f290b4d4decd1ab6a0a120",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2022_Q4.xlsx",
+   "program": "lca",
+   "bytes": 56112204,
+   "sha256": "4b6ee1656fc7f59fb6f4314f3e7a31439c971d06994554b16307bbd96a35618e",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2023_Q1.xlsx",
+   "program": "lca",
+   "bytes": 78345296,
+   "sha256": "ddd9ef471d50c98c17c9582ecd9206c0145d6b71dcfb94d0c2f01bebf114a5d5",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2023_Q2.xlsx",
+   "program": "lca",
+   "bytes": 147116799,
+   "sha256": "e97120dbd5f721bf3f200689d652830b8aa11fb37c36ab64423bde5678d3b9c5",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2023_Q3.xlsx",
+   "program": "lca",
+   "bytes": 116714625,
+   "sha256": "ab4c36b9808c5f594dd5df56f16b59a1da62a2926436c5190d2d62902bb832eb",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2023_Q4.xlsx",
+   "program": "lca",
+   "bytes": 86344292,
+   "sha256": "a070600b44add357335c159109bd1747e6a683b95acb985e464f0fefbbb5561c",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2024_Q1.xlsx",
+   "program": "lca",
+   "bytes": 53396442,
+   "sha256": "7071a06025f54bf639c0fa6a899e2560e5789e9d6ba0ace63372e8c902f32303",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2024_Q2.xlsx",
+   "program": "lca",
+   "bytes": 65882141,
+   "sha256": "30546d3b5367534e82912691aaea0b0d0cde34f081a517857f6fd3518040ea24",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2024_Q3.xlsx",
+   "program": "lca",
+   "bytes": 133259010,
+   "sha256": "bb61afdac6e1f68dba752d3ec39f6cc587de40fcf6326a18b1b8f13083067334",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2024_Q4.xlsx",
+   "program": "lca",
+   "bytes": 83056843,
+   "sha256": "23bc116e679e7ff10b9ac947dc4faf7942ae59ef1c3ffb5a10be61c4ae31ba30",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2025_Q1.xlsx",
+   "program": "lca",
+   "bytes": 87690398,
+   "sha256": "17c08eccf8b2d543f502553f502b8165d85e3e93d86de6f7dbaed3e87c86911d",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2025_Q2.xlsx",
+   "program": "lca",
+   "bytes": 106951050,
+   "sha256": "bc5aaf90fa89ee2666757fe8b065ae95a8b40dde785df04adba226b4fb388d30",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2025_Q3.xlsx",
+   "program": "lca",
+   "bytes": 143867250,
+   "sha256": "fcabedf38c8cc3036334b7d38981878d29afb3d8ad7455ec12f127ed091a0d5e",
+   "pinned": false
+  },
+  {
+   "file": "LCA_Disclosure_Data_FY2025_Q4.xlsx",
+   "program": "lca",
+   "bytes": 79134156,
+   "sha256": "81ebf97d471014b91ae685cb7eb505369d7c80af2de67944ddd7531814976370",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY15_Q4.xlsx",
+   "program": "perm",
+   "bytes": 56147765,
+   "sha256": "7af0cb7eb98c84057b41ba7f4dfb01975c117b1368f2cd67015d56dd26171d41",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY16.xlsx",
+   "program": "perm",
+   "bytes": 74373282,
+   "sha256": "77ab4aa7991c41271c5cf90556f571839189174aacf629a456e187201a60adb0",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY17.xlsx",
+   "program": "perm",
+   "bytes": 57849891,
+   "sha256": "bbf3deb8e65ae236eb75faeb14c4496971e647d0ebfe5a584de41e16d74ad9ec",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2018_EOY.xlsx",
+   "program": "perm",
+   "bytes": 64884970,
+   "sha256": "18caa927775af661194ac4b284d1b12acee746be026fd531550ea6d16d4de06a",
+   "pinned": false
+  },
+  {
+   "file": "PERM_FY2019.xlsx",
+   "program": "perm",
+   "bytes": 59773498,
+   "sha256": "70bde61fb95e7c78e20e0231cc0ebca309e53ca01d15c39a7012ca856579279b",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2020.xlsx",
+   "program": "perm",
+   "bytes": 83262871,
+   "sha256": "29008ab4bf2d92e965ae8b7e64e392d514bb849b5ffcae1777efa7575864b35d",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2021.xlsx",
+   "program": "perm",
+   "bytes": 93131793,
+   "sha256": "b19f89eb83f0de185343082450ad7e57a16a8742aa0ff6d38c1ff968c4dbb25c",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2022_Q4.xlsx",
+   "program": "perm",
+   "bytes": 88551371,
+   "sha256": "02577deab3f699009c8bf042f590a1ee36572957ae526f8fa659cab1bf98bd48",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2023_Q4.xlsx",
+   "program": "perm",
+   "bytes": 95286738,
+   "sha256": "28e990ed88a49c6de3f893edaed3e1806ec8da3a8f0bbd06e102974c34119059",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2024_Q4.xlsx",
+   "program": "perm",
+   "bytes": 76167854,
+   "sha256": "57fd1d69396113d04f1a02bb05baa3c0c1f2a393e3ad6bb9b69fa2b55291bee2",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx",
+   "program": "perm",
+   "bytes": 14046074,
+   "sha256": "4178a11cb7edfd1680575550b4e4f7160895db1feb3e58373aab548121fa0b73",
+   "pinned": false
+  },
+  {
+   "file": "PERM_Disclosure_Data_FY2025_Q4.xlsx",
+   "program": "perm",
+   "bytes": 88753870,
+   "sha256": "af084e7ba7b8c230f35a1a2b2d4530b827046e67f4681267e66aea54a9ba779d",
+   "pinned": false
+  }
+ ]
+}

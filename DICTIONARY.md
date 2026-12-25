@@ -131,9 +131,9 @@ PERM permanent labor certification applications, one row per application per dis
 | `agent_attorney_state` | VARCHAR | 10.9% | AB |
 | `case_number` | VARCHAR | 0.0% | A-05269-36154 |
 | `case_status` | VARCHAR | 0.0% | CERTIFIED |
-| `class_of_admission` | VARCHAR | 30.6% | A-3 |
+| `class_of_admission` | VARCHAR | 6.2% | A-3 |
 | `combination_occupation` | VARCHAR | 62.9% | N |
-| `country_of_citizenship` | VARCHAR | 24.5% | AFGHANISTAN |
+| `country_of_citizenship` | VARCHAR | 0.0% | AFGHANISTAN |
 | `decision_date` | DATE | 0.0% | 2014-10-01 |
 | `employer_address1` | VARCHAR | 0.0% | 	274 LAKE WALES DR |
 | `employer_address2` | VARCHAR | 64.8% | 	STE  100 |
@@ -148,7 +148,7 @@ PERM permanent labor certification applications, one row per application per dis
 | `employer_state` | VARCHAR | 0.0% | AK |
 | `employer_trade_name` | VARCHAR | 91.9% | !melk |
 | `employer_year_established` | INTEGER | 23.0% | 0 |
-| `foreign_worker_birth_country` | VARCHAR | 24.5% | AFGHANISTAN |
+| `foreign_worker_birth_country` | VARCHAR | 0.1% | AFGHANISTAN |
 | `foreign_worker_curr_employed` | VARCHAR | 63.0% | N |
 | `foreign_worker_education` | VARCHAR | 24.5% | Associate's |
 | `foreign_worker_education_other` | VARCHAR | 97.2% | &QUOT;2 ADDTL YRS REL EXP IN MEETING BACH DEG REQT *SEE SECT H.14*&QUOT; |

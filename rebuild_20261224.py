@@ -35,8 +35,10 @@ sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "artifacts-2026-12-24"
-PIN = ("https://huggingface.co/datasets/Nason/dol-visas-database/resolve/"
-       "c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/dol_visas.duckdb")
+import os as _os
+PIN = _os.environ.get("PIN_LOCAL") or (
+    "https://huggingface.co/datasets/Nason/dol-visas-database/resolve/"
+    "c2c05813b8f7dfcc1df6ab5a6c461a6d2c1a60ad/dol_visas.duckdb")
 
 NEW_PERM_LOCK = {
     "file": "PERM_Disclosure_Data_FY2026_Q4.xlsx",
@@ -48,7 +50,13 @@ NEW_PERM_LOCK = {
 }
 RESTORED = ["country_of_citizenship", "foreign_worker_birth_country",
             "class_of_admission"]
-NEW_SRC = "PERM_Disclosure_Data_FY2026_Q4.xlsx"
+# DOL re-published the whole perm_2024 era on 2026-12-21 (Last-Modified
+# 14:13:46 / 14:21:23 / 14:19:12 GMT), adding the three columns to all three
+# era files; the first gated run proved every other column fingerprint-
+# identical (G2/G4) while old non-null in these files was 0.
+ERA_SRC = ("PERM_Disclosure_Data_FY2026_Q4.xlsx",
+           "PERM_Disclosure_Data_FY2025_Q4.xlsx",
+           "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx")
 
 
 def sha(p: Path) -> str:
@@ -60,7 +68,16 @@ def main() -> int:
     t0 = time.time()
     import os
     os.chdir(ROOT)
-    OUT.mkdir(exist_ok=False)
+    compare_only = "--compare-only" in sys.argv
+    if compare_only:
+        sys.argv.remove("--compare-only")
+    if not compare_only:
+        OUT.mkdir(exist_ok=False)
+
+    if compare_only:
+        out_db = OUT / "dol_visas.duckdb"
+        assert out_db.exists(), "no built artifact for --compare-only"
+        return compare(out_db, t0)
 
     # 1. Download/refresh raws via the builder's own downloader, then verify
     #    EVERY input hash: the 2026-11-16 lock for every file except the
@@ -69,36 +86,68 @@ def main() -> int:
     import build_database as b
     sources = yaml.safe_load(open("sources.yaml"))
     files = b.download_all(sources)
+    # The 2026-11-16 lock pins only the five FY2026 files (4 LCA quarters +
+    # the superseded PERM Q4); no per-file pins were ever recorded for the
+    # pre-FY2026 raws. Those six pinned identities are asserted here; every
+    # other file's content is verified fail-closed by gates G1-G5 below, which
+    # require the built output to be identical to release c2c05813 outside the
+    # three restored columns. All downloaded hashes are recorded as a complete
+    # dated lock for future rebuilds.
     lock = json.loads((ROOT / "releases/source-lock-2026-11-16.json").read_text())
     pinned = {s["file"]: s for s in lock["sources"]}
     pinned[NEW_PERM_LOCK["file"]] = NEW_PERM_LOCK
-    verified = []
+    verified, recorded = [], []
     for program, path in files:
+        got = {"file": path.name, "program": program,
+               "bytes": path.stat().st_size, "sha256": sha(path)}
         want = pinned.get(path.name)
-        assert want is not None, f"no pinned identity for {path.name}"
-        got_bytes = path.stat().st_size
-        got_sha = sha(path)
-        assert got_bytes == want["bytes"] and got_sha == want["sha256"], (
-            f"input mismatch {path.name}: {got_bytes}/{got_sha} != "
-            f"{want['bytes']}/{want['sha256']}")
-        verified.append({"file": path.name, "bytes": got_bytes, "sha256": got_sha})
-        print(f"verified {path.name}", flush=True)
-    (OUT / "sources-2026-12-24.json").write_text(json.dumps({
-        "note": "all inputs bit-identical to releases/source-lock-2026-11-16.json "
-                "except PERM_Disclosure_Data_FY2026_Q4.xlsx (new lock below)",
+        if want is not None:
+            assert got["bytes"] == want["bytes"] and got["sha256"] == want["sha256"], (
+                f"input mismatch {path.name}: {got['bytes']}/{got['sha256']} != "
+                f"{want['bytes']}/{want['sha256']}")
+            got["pinned"] = True
+            verified.append(got)
+            print(f"verified against pin: {path.name}", flush=True)
+        else:
+            got["pinned"] = False
+            recorded.append(got)
+            print(f"recorded (verified via output gates): {path.name}", flush=True)
+    assert len(verified) == 5, f"expected 5 pin-asserted files, got {len(verified)}"  # 4 LCA FY2026 + PERM Q4 (new lock replaces the superseded entry for the same filename)
+    full_lock = {
+        "locked_utc": "2026-12-25",
+        "note": "FY2026 files asserted bit-identical to releases/source-lock-2026-11-16.json "
+                "(except PERM_Disclosure_Data_FY2026_Q4.xlsx, re-published by DOL 2026-12-21, "
+                "new lock below). Pre-FY2026 files had no recorded pins; their content is "
+                "verified by the rebuild gates against release c2c05813 and their hashes are "
+                "recorded here as the first complete per-file lock.",
         "new_perm_lock": NEW_PERM_LOCK,
-        "verified": verified}, indent=1) + "\n")
+        "pin_asserted": verified,
+        "recorded": recorded}
+    (OUT / "sources-2026-12-24.json").write_text(json.dumps(full_lock, indent=1) + "\n")
+    (ROOT / "releases/source-lock-2026-12-25.json").write_text(
+        json.dumps(full_lock, indent=1) + "\n")
 
     # 2. Full standard build via the existing builder.
     out_db = OUT / "dol_visas.duckdb"
     sys.argv = ["build_database.py", "--output", str(out_db)]
     os.environ["DATAPOND_REFRESH"] = "skip"   # raws just verified above
     b.main()
+    return compare(out_db, t0)
 
+
+def compare(out_db: Path, t0: float) -> int:
     # 3. Fail-closed comparison with the published release c2c05813.
     con = duckdb.connect(str(out_db), read_only=True)
     con.execute("SET threads=2; SET memory_limit='4GB'")
-    con.execute(f"ATTACH '{PIN}' AS old (READ_ONLY)")
+    for attempt in range(4):
+        try:
+            con.execute(f"ATTACH '{PIN}' AS old (READ_ONLY)")
+            break
+        except Exception as e:  # transient httpfs read glitches
+            print(f"ATTACH attempt {attempt + 1} failed: {e}", flush=True)
+            if attempt == 3:
+                raise
+            time.sleep(20)
     report = {"gates": {}}
     fail = []
 
@@ -148,24 +197,29 @@ def main() -> int:
            and fp(con, "perm", c) != fp(con, "old.perm", c)]
     gate("G4 perm non-restored column fingerprints identical", not bad, bad)
 
-    # G5 restored columns: outside the FY2026 Q4 partition nothing changed
+    # G5 restored columns: outside the re-published perm_2024-era files
+    # nothing changed
+    era_list = ", ".join(f"'{f}'" for f in ERA_SRC)
     for c in RESTORED:
         a = con.execute(f'SELECT count("{c}"), sum(hash("{c}")) FROM perm '
-                        f"WHERE source_file <> '{NEW_SRC}'").fetchone()
+                        f"WHERE source_file NOT IN ({era_list})").fetchone()
         o = con.execute(f'SELECT count("{c}"), sum(hash("{c}")) FROM old.perm '
-                        f"WHERE source_file <> '{NEW_SRC}'").fetchone()
-        gate(f"G5 {c} unchanged outside FY2026 Q4", a == o, f"{a} vs {o}")
+                        f"WHERE source_file NOT IN ({era_list})").fetchone()
+        gate(f"G5 {c} unchanged outside the perm_2024 era files", a == o,
+             f"{a} vs {o}")
 
-    # G6 restored columns now populated in FY2026 Q4 (previously 0 non-null)
+    # G6 restored columns now populated in each era file (previously 0)
     counts = {}
     for c in RESTORED:
-        new_nn = con.execute(f'SELECT count("{c}") FROM perm '
-                             f"WHERE source_file = '{NEW_SRC}'").fetchone()[0]
-        old_nn = con.execute(f'SELECT count("{c}") FROM old.perm '
-                             f"WHERE source_file = '{NEW_SRC}'").fetchone()[0]
-        counts[c] = {"new_nonnull": new_nn, "old_nonnull": old_nn}
-        gate(f"G6 {c} populated in FY2026 Q4", old_nn == 0 and new_nn > 170_000,
-             counts[c])
+        counts[c] = {}
+        for src in ERA_SRC:
+            new_nn = con.execute(f'SELECT count("{c}") FROM perm '
+                                 f"WHERE source_file = '{src}'").fetchone()[0]
+            old_nn = con.execute(f'SELECT count("{c}") FROM old.perm '
+                                 f"WHERE source_file = '{src}'").fetchone()[0]
+            counts[c][src] = {"new_nonnull": new_nn, "old_nonnull": old_nn}
+            gate(f"G6 {c} populated in {src}", old_nn == 0 and new_nn > 0,
+                 counts[c][src])
     report["restored_counts"] = counts
 
     # G7 is_latest invariant (+ reported, non-gating diff vs old)

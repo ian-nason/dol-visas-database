@@ -1,0 +1,137 @@
+{
+ "gates": {
+  "G1 lca row count": {
+   "pass": true,
+   "detail": "7596060 vs 7596060"
+  },
+  "G1 perm row count": {
+   "pass": true,
+   "detail": "1391471 vs 1391471"
+  },
+  "G2 lca partition counts": {
+   "pass": true,
+   "detail": "33 partitions"
+  },
+  "G2 perm partition counts": {
+   "pass": true,
+   "detail": "13 partitions"
+  },
+  "G3 lca column fingerprints identical": {
+   "pass": true,
+   "detail": "[]"
+  },
+  "G4 perm non-restored column fingerprints identical": {
+   "pass": true,
+   "detail": "[]"
+  },
+  "G5 country_of_citizenship unchanged outside the perm_2024 era files": {
+   "pass": true,
+   "detail": "(1050937, 5553791721988351258068392) vs (1050937, 5553791721988351258068392)"
+  },
+  "G5 foreign_worker_birth_country unchanged outside the perm_2024 era files": {
+   "pass": true,
+   "detail": "(1050223, 5394387171261704141062167) vs (1050223, 5394387171261704141062167)"
+  },
+  "G5 class_of_admission unchanged outside the perm_2024 era files": {
+   "pass": true,
+   "detail": "(965368, 12957281787459191254246029) vs (965368, 12957281787459191254246029)"
+  },
+  "G6 country_of_citizenship populated in PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 171074, 'old_nonnull': 0}"
+  },
+  "G6 country_of_citizenship populated in PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 147041, 'old_nonnull': 0}"
+  },
+  "G6 country_of_citizenship populated in PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 22290, 'old_nonnull': 0}"
+  },
+  "G6 foreign_worker_birth_country populated in PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 171079, 'old_nonnull': 0}"
+  },
+  "G6 foreign_worker_birth_country populated in PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 147041, 'old_nonnull': 0}"
+  },
+  "G6 foreign_worker_birth_country populated in PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 22290, 'old_nonnull': 0}"
+  },
+  "G6 class_of_admission populated in PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 171044, 'old_nonnull': 0}"
+  },
+  "G6 class_of_admission populated in PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 147012, 'old_nonnull': 0}"
+  },
+  "G6 class_of_admission populated in PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+   "pass": true,
+   "detail": "{'new_nonnull': 22290, 'old_nonnull': 0}"
+  },
+  "G7 lca one is_latest per case": {
+   "pass": true,
+   "detail": "(6974167, 6974167)"
+  },
+  "G7 perm one is_latest per case": {
+   "pass": true,
+   "detail": "(1388417, 1388417)"
+  }
+ },
+ "restored_counts": {
+  "country_of_citizenship": {
+   "PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+    "new_nonnull": 171074,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+    "new_nonnull": 147041,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+    "new_nonnull": 22290,
+    "old_nonnull": 0
+   }
+  },
+  "foreign_worker_birth_country": {
+   "PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+    "new_nonnull": 171079,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+    "new_nonnull": 147041,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+    "new_nonnull": 22290,
+    "old_nonnull": 0
+   }
+  },
+  "class_of_admission": {
+   "PERM_Disclosure_Data_FY2026_Q4.xlsx": {
+    "new_nonnull": 171044,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_FY2025_Q4.xlsx": {
+    "new_nonnull": 147012,
+    "old_nonnull": 0
+   },
+   "PERM_Disclosure_Data_New_Form_FY2024_Q4.xlsx": {
+    "new_nonnull": 22290,
+    "old_nonnull": 0
+   }
+  }
+ },
+ "is_latest_diff_vs_old": {
+  "lca": 54,
+  "perm": 538
+ },
+ "db": {
+  "path": "/home/inason/datapond-maintenance/dol-visas-database/artifacts-2026-12-24/dol_visas.duckdb",
+  "bytes": 3052679168,
+  "sha256": "6e9becec42bd602ede9573e1a24a8b22573ea3f9f2bff8b552e2ea01ff06da93"
+ }
+}
