@@ -1,0 +1,13 @@
+{
+ "git_commit": "95994c0fb0f9bf775f3615b2d7d9d5b6b98034a3",
+ "repo": "https://github.com/ian-nason/dol-visas-database",
+ "command": "heavy sources 10 python3 rebuild_20261224.py  # full build_database.py path + gates G1-G7 vs release c2c05813",
+ "built_at": "2026-12-25T20:01:00Z",
+ "environment": {
+  "python": "3.12.3",
+  "duckdb": "1.5.1",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+ },
+ "inputs": "releases/source-lock-2026-12-25.json (5 pin-asserted FY2026 files incl. re-published PERM Q4 sha 4166a9cd..., 43 recorded)",
+ "verification": "releases/evidence-2026-12-25/compare-2026-12-24.json (20/20 gates pass)"
+}
